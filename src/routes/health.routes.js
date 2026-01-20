@@ -2,6 +2,7 @@ import express from "express";
 
 const router = express.Router();
 
+console.log("health routerr called")
 router.get("/health", (req, res)=>{
     res.json({
         status:"ok",
