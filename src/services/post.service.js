@@ -3,7 +3,13 @@ import axios from "axios";
 export const fetchPosts = async() => {
     try{
 
-        const response = await axios.get("https://jsonplaceholder.typicode.com/posts",{timeout:5000});
+        const response = await axios.get(
+            "https://jsonplaceholder.typicode.com/posts",
+            {   
+                headers:{"Authorization":`Bearer ${process.env.FAKE_API_KEY}`},
+                timeout:5000
+            }
+        );
         
         return response.data;
 
